@@ -23,5 +23,16 @@ services:
     ports:
       - 8080:8080
 
+  frontend:
+    image: tasks:frontend
+    container_name: frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    volumes:
+      - ./frontend:/frontend
+    ports:
+      - 3000:3000
+
 volumes:
   db_data:
