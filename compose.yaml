@@ -12,5 +12,16 @@ services:
     ports:
       - 3306:3306
 
+  api:
+    image: tasks:api
+    container_name: api
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    volumes:
+      - ./api:/api
+    ports:
+      - 8080:8080
+
 volumes:
   db_data:
