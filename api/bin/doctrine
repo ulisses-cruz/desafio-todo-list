@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+
+# vim:ft=php:
+
+use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\Tools\Console\ConsoleRunner;
+use Doctrine\ORM\Tools\Console\EntityManagerProvider\SingleManagerProvider;
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+$container = require_once __DIR__ . '/../bootstrap/container.php';
+ConsoleRunner::run(new SingleManagerProvider($container->get(EntityManager::class)));
