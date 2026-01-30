@@ -9,12 +9,27 @@ services:
       MYSQL_DATABASE: task
     volumes:
       - db_data:/var/lib/mysql
-    ports:
-      - 3306:3306
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "root",
+          "-p$$MYSQL_ROOT_PASSWORD",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   api:
     image: tasks:api
     container_name: api
+    restart: unless-stopped
     build:
       context: .
       dockerfile: api/Dockerfile
