@@ -9,4 +9,4 @@ WORKDIR /frontend
 VOLUME [ "/frontend" ]
 EXPOSE 3000/tcp
 
-CMD ["sh", "-c", "pnpm i && pnpm run dev"]
+CMD ["sh", "-c", "pnpm i --frozen-lockfile && pnpm run dev"]

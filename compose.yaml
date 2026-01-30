@@ -52,6 +52,8 @@ services:
     build:
       context: .
       dockerfile: frontend/Dockerfile
+    environment:
+      CI: true
     volumes:
       - ./frontend:/frontend
     ports:
