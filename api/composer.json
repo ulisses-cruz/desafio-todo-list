@@ -5,7 +5,22 @@
     "doctrine/orm": "^3.0",
     "doctrine/dbal": "^4.0",
     "symfony/cache": "^8.0",
-    "uma/dic": "^4.0",
-    "symfony/var-exporter": "7.*"
+    "symfony/var-exporter": "7.*",
+    "php-di/php-di": "^7.1",
+    "vlucas/valitron": "^1.4",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "files": [
+      "./src/helpers.php"
+    ],
+    "psr-4": {
+      "": "src/"
+    }
+  },
+  "scripts": {
+    "launch": "composer install && composer db && composer serve",
+    "db": "chmod +x ./bin/doctrine && ./bin/doctrine orm:schema-tool:update --force",
+    "serve": "php -S 0.0.0.0:8080 -t public/"
   }
 }

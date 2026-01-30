@@ -4,9 +4,9 @@ services:
     container_name: db
     environment:
       MYSQL_ROOT_PASSWORD: admin
-      MYSQL_USER: example_user
-      MYSQL_PASSWORD: example_password
-      MYSQL_DATABASE: example_db
+      MYSQL_USER: task
+      MYSQL_PASSWORD: task
+      MYSQL_DATABASE: task
     volumes:
       - db_data:/var/lib/mysql
     ports:
@@ -18,10 +18,18 @@ services:
     build:
       context: .
       dockerfile: api/Dockerfile
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: task
+      DB_USER: task
+      DB_PASS: task
     volumes:
       - ./api:/api
     ports:
       - 8080:8080
+    depends_on:
+      - db
 
   frontend:
     image: tasks:frontend

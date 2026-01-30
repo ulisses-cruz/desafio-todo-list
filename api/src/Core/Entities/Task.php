@@ -1,5 +1,10 @@
 <?php
 
+namespace Core\Entities;
+
+use DateTime;
+use JsonSerializable;
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping\Id;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping\Table;
@@ -8,7 +13,7 @@ use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\GeneratedValue;
 
 #[Entity, Table(name: 'tasks')]
-final class Task
+final class Task implements JsonSerializable
 {
     #[Id, Column(type: Types::INTEGER), GeneratedValue(strategy: 'AUTO')]
     private int $id;
@@ -56,5 +61,22 @@ final class Task
     public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function toggleCompleted(): bool
+    {
+        $this->completed = !$this->completed;
+        return $this->isCompleted();
+    }
+
+    public function jsonSerialize(): mixed
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'completed' => $this->completed,
+            'created_at' => $this->createdAt->format(DateTime::ATOM),
+        ];
     }
 }

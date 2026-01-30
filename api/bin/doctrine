@@ -3,11 +3,12 @@
 
 # vim:ft=php:
 
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\Tools\Console\ConsoleRunner;
 use Doctrine\ORM\Tools\Console\EntityManagerProvider\SingleManagerProvider;
 
-require_once __DIR__ . '/../vendor/autoload.php';
+define('APP_ROOT', dirname(__DIR__));
+require  APP_ROOT . '/vendor/autoload.php';
 
-$container = require_once __DIR__ . '/../bootstrap/container.php';
-ConsoleRunner::run(new SingleManagerProvider($container->get(EntityManager::class)));
+$get_entity_manager = require APP_ROOT . '/src/doctrine/get_entity_manager.php';
+
+ConsoleRunner::run(new SingleManagerProvider($get_entity_manager()));

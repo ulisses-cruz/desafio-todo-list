@@ -1,8 +1,18 @@
-FROM composer/composer:2.9.4
+FROM php:8.4-cli
+
+RUN apt update \
+	&& apt upgrade -y \
+	&& php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" \
+	&& php -r "if (hash_file('sha384', 'composer-setup.php') === 'c8b085408188070d5f52bcfe4ecfbee5f727afa458b2573b8eaaf77b3419b0bf2768dc67c86944da1544f06fa544fd47') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }" \
+	&& php composer-setup.php \
+	&& php -r "unlink('composer-setup.php');" \
+	&& mv composer.phar /usr/local/bin/composer \
+	&& docker-php-ext-install pdo_mysql \
+	&& apt install git zip -y 
 
 WORKDIR /api
 VOLUME [ "/api" ]
 EXPOSE 8080/tcp
 
-CMD ["bash", "-c", "composer install && php -S 0.0.0.0:8080 -t public"]
+CMD ["bash", "-c", "composer launch"]
 
