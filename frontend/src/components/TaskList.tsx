@@ -26,7 +26,7 @@ export function TaskList() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center justify-end">
-        {tasks.length && <NewTaskBtn />}
+        {tasks.length ? <NewTaskBtn /> : ""}
       </div>
       {tasks.length ? (
         <div className="grid gap-4">
