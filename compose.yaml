@@ -9,6 +9,8 @@ services:
       MYSQL_DATABASE: task
     volumes:
       - db_data:/var/lib/mysql
+    ports:
+      - 3306:3306
     healthcheck:
       test:
         [
@@ -49,15 +51,19 @@ services:
   frontend:
     image: tasks:frontend
     container_name: frontend
+    restart: unless-stopped
     build:
       context: .
       dockerfile: frontend/Dockerfile
     environment:
       CI: true
+      VITE_API_URL: http://localhost:8080/tasks
     volumes:
       - ./frontend:/frontend
     ports:
       - 3000:3000
+    depends_on:
+      - api
 
 volumes:
   db_data:
