@@ -14,14 +14,3 @@ if (!function_exists('dd')) {
         die();
     }
 }
-
-if (!function_exists('env')) {
-    function env(string $key, string $default): string
-    {
-        $value = getenv($key);
-        if (!$value) {
-            return $default;
-        }
-        return $value;
-    }
-}

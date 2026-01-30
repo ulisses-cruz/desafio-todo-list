@@ -10,11 +10,6 @@ try {
 }
 
 return [
-    'slim' => [
-        'displayErrorDetails' => true,
-        'logErrors' => true,
-        'logErrorDetails' => true
-    ],
     'doctrine' => [
         'dev_mode' => true,
         'cache_dir' => APP_ROOT . '/storage/cache/doctrine',
