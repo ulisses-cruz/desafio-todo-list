@@ -17,7 +17,7 @@ export function TaskLoading(props: Props) {
       <div className="flex items-center justify-end">
         <Skeleton className="h-10 w-28" />
       </div>
-      {new Array(props.length).fill(undefined).map((i) => (
+      {new Array(props.length).fill(undefined).map((_, i) => (
         <Item variant="outline" key={i}>
           <ItemMedia variant="icon">
             <Skeleton />
