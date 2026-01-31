@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { TaskItem } from "@/components/TaskItem";
 import { TaskEmpty } from "@/components/TaskEmpty";
 import { useTaskStore } from "@/store/useTaskStore";
@@ -6,20 +6,15 @@ import { NewTaskBtn } from "@/components/NewTaskBtn";
 import { TaskLoading } from "@/components/TaskLoading";
 
 export function TaskList() {
-  const [fetching, setFetching] = useState(true);
   const tasks = useTaskStore((state) => state.tasks);
   const fetchTasks = useTaskStore((state) => state.fetchTasks);
+  const fetchingTask = useTaskStore((state) => state.fetchingTask);
 
   useEffect(() => {
-    async function doFetch() {
-      setFetching(true);
-      await fetchTasks();
-      setFetching(false);
-    }
-    doFetch();
+    fetchTasks();
   }, [fetchTasks]);
 
-  if (fetching) {
+  if (fetchingTask) {
     return <TaskLoading length={5} />;
   }
 

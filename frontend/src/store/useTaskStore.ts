@@ -1,88 +1,114 @@
+import { toast } from "sonner";
+import { api } from "@/lib/api";
 import { create } from "zustand";
 
-const apiUrl = import.meta.env.VITE_API_URL;
-
 export interface Task {
-  id: string;
+  id: number;
   title: string;
   description: string;
   completed: boolean;
+  createdAt: string;
 }
 
 interface TaskState {
   tasks: Task[];
+  errors: Record<string, string[]> | null;
+  clearErrors: () => void;
+  fetchingTask: boolean;
   fetchTasks: () => Promise<void>;
-  addTask: (title: string, description: string) => Promise<void>;
-  toggleTask: (id: string) => Promise<void>;
+  addingTask: boolean;
+  addTask: (title: string, description: string) => Promise<boolean>;
+  updatingTask: number[];
+  toggleTask: (id: number) => Promise<void>;
 }
 
-export const useTaskStore = create<TaskState>((set, get) => ({
+export const useTaskStore = create<TaskState>((set) => ({
   tasks: [],
+  errors: null,
+  clearErrors: () => {
+    set({ errors: null });
+  },
+  fetchingTask: false,
   fetchTasks: async () => {
     try {
-      const response = await fetch(apiUrl);
-      if (!response.ok) throw new Error("Failed to fetch tasks");
+      set({ fetchingTask: true });
+      const response = await api.get("/tasks");
+      if (!response.ok)
+        throw new Error(`${response.status}: ${response.statusText}`);
       const tasks = await response.json();
       set({ tasks });
     } catch (error) {
+      if (error instanceof TypeError) {
+        toast.error("Erro de conecção", {
+          description: "Por favor, verifique sua conecção",
+          position: "top-center",
+        });
+      } else {
+        toast.error("Erro pegando tarefas", {
+          position: "top-center",
+          description: (error as Error).message,
+        });
+      }
       console.error("Error fetching tasks:", error);
+    } finally {
+      set({ fetchingTask: false });
     }
   },
+  addingTask: false,
   addTask: async (title, description) => {
     try {
-      const response = await fetch(apiUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ title, description }),
-      });
-      if (!response.ok) throw new Error("Failed to create task");
+      set({ addingTask: true });
+      const response = await api.post("/tasks", { title, description });
+      if (!response.ok) {
+        toast.error("Erro criando tarefa", {
+          position: "top-center",
+          description: `${response.status}: ${response.statusText}`,
+        });
+
+        const errors = await response.json();
+        set({ errors });
+        return false;
+      }
       const newTask = await response.json();
       set((state) => ({ tasks: [...state.tasks, newTask] }));
+      return true;
     } catch (error) {
+      if (error instanceof TypeError) {
+        toast.error("Erro de conecção", {
+          description: "Por favor, verifique sua conecção",
+          position: "top-center",
+        });
+      }
       console.error("Error adding task:", error);
+      return false;
+    } finally {
+      set({ addingTask: false });
     }
   },
+  updatingTask: [],
   toggleTask: async (id) => {
-    const task = get().tasks.find((t) => t.id === id);
-    if (!task) return;
-
-    const newCompleted = !task.completed;
-
-    // Optimistic update
-    set((state) => ({
-      tasks: state.tasks.map((t) =>
-        t.id === id ? { ...t, completed: newCompleted } : t
-      ),
-    }));
-
     try {
-      const response = await fetch(`${apiUrl}/${id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ completed: newCompleted }),
-      });
+      set(({ updatingTask }) => ({ updatingTask: [...updatingTask, id] }));
+      const response = await api.patch(`/tasks/${id}`, {});
 
       if (!response.ok) {
-        // Revert on failure
-        set((state) => ({
-          tasks: state.tasks.map((t) =>
-            t.id === id ? { ...t, completed: !newCompleted } : t
-          ),
-        }));
-        throw new Error("Failed to update task");
+        throw new Error(`${response.status}: ${response.statusText}`);
       }
 
-      // Update with server response if needed, or just keep optimistic state
       const updatedTask = await response.json();
       set((state) => ({
         tasks: state.tasks.map((t) => (t.id === id ? updatedTask : t)),
       }));
     } catch (error) {
+      toast.error("Erro atualizando tarefa", {
+        position: "top-center",
+        description: (error as Error).message,
+      });
       console.error("Error toggling task:", error);
+    } finally {
+      set(({ updatingTask }) => ({
+        updatingTask: updatingTask.filter((taskId) => taskId !== id),
+      }));
     }
   },
 }));
