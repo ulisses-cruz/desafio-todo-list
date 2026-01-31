@@ -24,7 +24,7 @@ export function TaskList() {
         {tasks.length ? <NewTaskBtn /> : ""}
       </div>
       {tasks.length ? (
-        <div className="grid gap-4">
+        <div className="grid gap-4 overflow-y-scroll max-h-[80vh]">
           {tasks.map((task) => (
             <TaskItem task={task} key={task.id} />
           ))}

@@ -1,6 +1,6 @@
+import { useNavigate } from "react-router";
 import { CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router";
 
 export function NewTaskBtn() {
   const navigate = useNavigate();
