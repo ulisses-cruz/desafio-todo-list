@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend web para gerenciador de tarefas simples.
 
-Currently, two official plugins are available:
+## Funcionamento
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Variáveis de Ambiente
 
-## React Compiler
+O frontend precisa da api para que possa funcionar.
+Por isso, deve configurar a seguinte váriavel de ambiente no ficheiro `.env`:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Nome         | Descrição                                   |
+| ------------ | ------------------------------------------- |
+| VITE_API_URL | endereço da API (ex: http://localhost:8080) |
 
-## Expanding the ESLint configuration
+**Exemplo**:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Como Rodar
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Uma vez configurado o váriavel de ambiente para a API, deve rodar os
+seguintes commandos para iniciar o serviço:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Instalar dependecias:
+
+```bash
+pnpm install
 ```
+
+2. Rode o serviço
+
+```bash
+pnpm dev
+```
+
+O serviço ficará a escutar na porta `3000`. Visite o link [http://localhost:3000](http://localhost:300)
+
+### Funcionalidades da Interface
+
+1. Criar tarefas com um título e uma descrição; (o título e a descrição são obrigatórios)
+2. Ver uma lista das tarefas criadas;
+3. Clicar numa tarefa para completar/tornar pendente;
+4. Existe um tratamento de erros, mostrando ao usuário o que saiu errado.
+5. Existe indicação de `loading` sempre que algo esteje sendo executado (fetch/create/update).
+
+## Tecnologias Utilizadas
+
+- typescript - linguagem de programação
+- pnpm - gerenciamento de dependencias
+- react 18 - framework/livraria frontend
+- shadcn/ui - componentes de UI
+- tailwindcss - estilização
+- zustand - gerenciamento de estado
+- sooner - mensagem/alertas
+- vite - builder/server
+- lucide-react - icons
+- react-router - roteamento
+
+## Decisões Técnicas
+
+Foi seguido uma estrutura de ficheiro basica gerado por `pnpm create vite@latest`.
+
+```
+.
+├── components.json                 # configuração shadcn
+├── Dockerfile
+├── eslint.config.js
+├── index.html                      # HTML base
+├── package.json
+├── pnpm-lock.yaml
+├── README.md
+├── src/
+│   ├── components/
+│   │   ├── Layout.tsx              # componente layout
+│   │   ├── NewTaskBtn.tsx          # botão para criar tarefa
+│   │   ├── TaskEmpty.tsx           # componente renderizado quando não existem tarefas
+│   │   ├── TaskForm.tsx            # formulário para criação de tarefas
+│   │   ├── TaskItem.tsx            # renderiza uma única tarefa
+│   │   ├── TaskList.tsx            # utiliza TaskItem para renderizar lista de tarefas
+│   │   ├── TaskLoading.tsx         # utiliza <Skeleton> para estado de loading de listagem de tarefas
+│   │   └── ui/                     # componentes shadcn
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── checkbox.tsx
+│   │       ├── empty.tsx
+│   │       ├── field.tsx
+│   │       ├── input.tsx
+│   │       ├── item.tsx
+│   │       ├── label.tsx
+│   │       ├── separator.tsx
+│   │       ├── skeleton.tsx
+│   │       ├── sonner.tsx
+│   │       ├── spinner.tsx
+│   │       └── textarea.tsx
+│   ├── index.css                   # configuração tailwindcss + variaveis shadcn
+│   ├── lib/
+│   │   ├── api.ts                  # serviço para fazer requisição ao API
+│   │   └── utils.ts                # gerado pelo shadcn
+│   ├── main.tsx                    # ponto de entrada
+│   ├── router.tsx                  # configuração de roteamento usando react-router
+│   └── store/
+│       └── useTaskStore.ts         # configuração estado utilizando zustand
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+└── vite.config.ts                  # configuração vite
+```
+
+## Tempo Aproximado
+
+Todo o projeto (incluido frontend, backend e configuração docker), levou cerca de
+32 horas para ser feito. Usei aproximadamente 10 horas no frontend.
