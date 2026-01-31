@@ -1,11 +1,5 @@
-import {
-  Item,
-  ItemMedia,
-  ItemTitle,
-  ItemContent,
-  ItemDescription,
-} from "@/components/ui/item";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Item, ItemMedia, ItemContent } from "@/components/ui/item";
 
 interface Props {
   length: number;
@@ -23,12 +17,8 @@ export function TaskLoading(props: Props) {
             <Skeleton />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>
-              <Skeleton className="h-4 w-30" />
-            </ItemTitle>
-            <ItemDescription>
-              <Skeleton className="h-6 w-60" />
-            </ItemDescription>
+            <Skeleton className="h-4 w-30" />
+            <Skeleton className="h-6 w-60" />
           </ItemContent>
         </Item>
       ))}
