@@ -211,4 +211,4 @@ bin/
 Todo o projeto (incluido frontend, backend e configuração docker), levou cerca de
 32 horas para ser feito. Na API, por essa ser a minha primeira vez utilizando o
 framework Slim 4, tive de gastar um tempo maior em pesquisa, pelo que em aproximação
-devo ter gasto 2/3 do tempo apenas na API, aproximadamente 21 horas.
+devo ter gasto 2/3 do tempo apenas na API, aproximadamente 20 horas.
