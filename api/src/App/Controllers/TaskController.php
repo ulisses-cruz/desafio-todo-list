@@ -16,8 +16,14 @@ final class TaskController
     public function __construct(private TaskService $service, private Validator $validator)
     {
         $this->validator->mapFieldsRules([
-            'title' => ['required', ['lengthMin', 2]],
-            'description' => ['required', ['lengthMin', 4]]
+            'title' => [
+                ['required', 'message' => 'O título é obrigatório'],
+                ['lengthMin', 2, 'message' => 'O título deve ter no mínimo 2 caratéres']
+            ],
+            'description' => [
+                ['required', 'message' => 'A descrição é obrigatória'],
+                ['lengthMin', 4, 'message' => 'A descrição deve ter no mínimo 4 caratéres']
+            ]
         ]);
     }
 
