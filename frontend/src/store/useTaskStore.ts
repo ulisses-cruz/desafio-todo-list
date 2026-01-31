@@ -42,11 +42,17 @@ export const useTaskStore = create<TaskState>((set) => ({
         toast.error("Erro de conecção", {
           description: "Por favor, verifique sua conecção",
           position: "top-center",
+          classNames: {
+            icon: "text-destructive",
+          },
         });
       } else {
         toast.error("Erro pegando tarefas", {
           position: "top-center",
           description: (error as Error).message,
+          classNames: {
+            icon: "text-destructive",
+          },
         });
       }
       console.error("Error fetching tasks:", error);
@@ -63,6 +69,9 @@ export const useTaskStore = create<TaskState>((set) => ({
         toast.error("Erro criando tarefa", {
           position: "top-center",
           description: `${response.status}: ${response.statusText}`,
+          classNames: {
+            icon: "text-destructive",
+          },
         });
 
         const errors = await response.json();
@@ -77,6 +86,9 @@ export const useTaskStore = create<TaskState>((set) => ({
         toast.error("Erro de conecção", {
           description: "Por favor, verifique sua conecção",
           position: "top-center",
+          classNames: {
+            icon: "text-destructive",
+          },
         });
       }
       console.error("Error adding task:", error);
@@ -103,6 +115,9 @@ export const useTaskStore = create<TaskState>((set) => ({
       toast.error("Erro atualizando tarefa", {
         position: "top-center",
         description: (error as Error).message,
+        classNames: {
+          icon: "text-destructive",
+        },
       });
       console.error("Error toggling task:", error);
     } finally {

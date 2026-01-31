@@ -44,7 +44,7 @@ export function TaskForm() {
             {errors?.title && (
               <ul>
                 {errors.title.map((error) => (
-                  <li key={error} className="text-red-400">
+                  <li key={error} className="text-destructive">
                     {error}
                   </li>
                 ))}
@@ -64,7 +64,7 @@ export function TaskForm() {
             {errors?.description && (
               <ul>
                 {errors.description.map((error) => (
-                  <li key={error} className="text-red-400">
+                  <li key={error} className="text-destructive">
                     {error}
                   </li>
                 ))}

@@ -1,13 +1,12 @@
 import {
   Item,
-  ItemMedia,
   ItemTitle,
   ItemContent,
   ItemActions,
   ItemDescription,
 } from "@/components/ui/item";
 import { Spinner } from "@/components/ui/spinner";
-import { Calendar, CalendarCheck } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useTaskStore, type Task } from "@/store/useTaskStore";
 
 interface Props {
@@ -20,18 +19,24 @@ export function TaskItem({ task }: Props) {
 
   return (
     <Item
-      variant={task.completed ? "muted" : "outline"}
-      className="cursor-pointer"
-      onClick={() => toggleTask(task.id)}
+      variant="outline"
       asChild
+      onClick={() => toggleTask(task.id)}
+      className={!task.completed ? "bg-accent" : "bg-muted"}
+      style={!task.completed ? {} : { ["--accent" as string]: "var(--muted)" }}
     >
       <a href="#">
-        <ItemMedia variant="icon">
-          {task.completed ? <CalendarCheck /> : <Calendar />}
-        </ItemMedia>
+        <Checkbox
+          checked={task.completed}
+          className="cursor-pointer border-primary"
+        />
         <ItemContent>
-          <ItemTitle>{task.title}</ItemTitle>
-          <ItemDescription>{task.description}</ItemDescription>
+          <ItemTitle className={task.completed ? "line-through" : ""}>
+            {task.title}
+          </ItemTitle>
+          <ItemDescription className={task.completed ? "line-through" : ""}>
+            {task.description}
+          </ItemDescription>
         </ItemContent>
         {updatingTask.includes(task.id) && (
           <ItemActions>
